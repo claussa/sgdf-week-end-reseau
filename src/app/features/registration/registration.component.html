@@ -1,0 +1,167 @@
+<div class="registration-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Inscription au Week-end Réseau</mat-card-title>
+      <mat-card-subtitle>7-8 Février 2026</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Closure Banner -->
+      @if (closedForUser() && !isAdmin()) {
+        <div class="closure-banner error">
+          <mat-icon>warning</mat-icon>
+          <span>Les inscriptions sont fermées depuis le 7 janvier 2026 23:59:59 (Europe/Paris).</span>
+        </div>
+      } @else {
+        <div class="closure-banner info">
+          <mat-icon>info</mat-icon>
+          <span>{{ closureBanner }}</span>
+        </div>
+      }
+
+      @if (loading()) {
+        <div class="loading-container">
+          <mat-spinner></mat-spinner>
+        </div>
+      } @else {
+        <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+          <!-- Presence -->
+          <div class="form-section">
+            <h3>Présence</h3>
+            <mat-radio-group formControlName="presence" class="radio-group">
+              <mat-radio-button value="present">Présent(e)</mat-radio-button>
+              <mat-radio-button value="absent">Absent(e)</mat-radio-button>
+            </mat-radio-group>
+          </div>
+
+          <!-- Sleeping (only if present) -->
+          @if (isPresent) {
+            <div class="form-section">
+              <h3>Hébergement</h3>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Type d'hébergement</mat-label>
+                <mat-select formControlName="sleeping" required>
+                  <mat-option value="tente">Tente</mat-option>
+                  <mat-option value="chambre">Chambre</mat-option>
+                </mat-select>
+                @if (registrationForm.get('sleeping')?.hasError('required')) {
+                  <mat-error>L'hébergement est requis si vous êtes présent(e)</mat-error>
+                }
+              </mat-form-field>
+            </div>
+
+            <!-- Childcare -->
+            <div class="form-section">
+              <h3>Garderie</h3>
+              <mat-checkbox formControlName="childcare_needed">
+                J'ai besoin de la garderie pour mes enfants
+              </mat-checkbox>
+
+              @if (childcareNeeded) {
+                <div class="childcare-details">
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Nombre d'enfants</mat-label>
+                    <input
+                      matInput
+                      type="number"
+                      formControlName="children_count"
+                      min="1"
+                      max="10"
+                      required
+                    />
+                    @if (registrationForm.get('children_count')?.hasError('required')) {
+                      <mat-error>Le nombre d'enfants est requis</mat-error>
+                    }
+                    @if (registrationForm.get('children_count')?.hasError('min')) {
+                      <mat-error>Minimum 1 enfant</mat-error>
+                    }
+                  </mat-form-field>
+
+                  <div class="children-ages">
+                    <label>Âges des enfants (0-17 ans) :</label>
+                    @for (control of childrenAges.controls; track $index) {
+                      <mat-form-field appearance="outline" class="age-input">
+                        <mat-label>Enfant {{ $index + 1 }}</mat-label>
+                        <input
+                          matInput
+                          type="number"
+                          [formControl]="control"
+                          min="0"
+                          max="17"
+                          required
+                        />
+                        @if (control.hasError('required')) {
+                          <mat-error>Requis</mat-error>
+                        }
+                        @if (control.hasError('min') || control.hasError('max')) {
+                          <mat-error>Âge entre 0 et 17 ans</mat-error>
+                        }
+                      </mat-form-field>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+
+            <!-- Diet -->
+            <div class="form-section">
+              <h3>Régime alimentaire</h3>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Régime</mat-label>
+                <mat-select formControlName="diet" required>
+                  <mat-option value="aucun">Aucun régime particulier</mat-option>
+                  <mat-option value="vegetarien">Végétarien</mat-option>
+                  <mat-option value="vegan">Vegan</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+
+            <!-- Allergies -->
+            <div class="form-section">
+              <h3>Allergies / Intolérances</h3>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Allergies ou intolérances alimentaires</mat-label>
+                <textarea
+                  matInput
+                  formControlName="allergies"
+                  rows="3"
+                  placeholder="Indiquez vos allergies ou intolérances..."
+                ></textarea>
+              </mat-form-field>
+            </div>
+
+            <!-- Wishes -->
+            <div class="form-section">
+              <h3>Souhaits / Remarques</h3>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Vos souhaits ou remarques</mat-label>
+                <textarea
+                  matInput
+                  formControlName="wishes"
+                  rows="4"
+                  placeholder="Partagez vos souhaits, contraintes, ou remarques..."
+                ></textarea>
+              </mat-form-field>
+            </div>
+          }
+
+          <!-- Actions -->
+          <div class="actions">
+            <button
+              mat-raised-button
+              color="primary"
+              type="submit"
+              [disabled]="saving() || registrationForm.invalid || (closedForUser() && !isAdmin())"
+            >
+              @if (saving()) {
+                <mat-spinner diameter="20"></mat-spinner>
+              } @else {
+                Sauvegarder l'inscription
+              }
+            </button>
+          </div>
+        </form>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

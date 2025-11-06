@@ -1,0 +1,11 @@
+email,first_name,last_name,mission,profile
+admin@asso.fr,Admin,Principal,Bureau,a_deja_dirige
+jane.doe@asso.fr,Jane,Doe,Cheftaine Louveteaux,peut_diriger
+john.smith@asso.fr,John,Smith,Trésorier,a_deja_forme
+marie.martin@asso.fr,Marie,Martin,Responsable Scouts,peut_diriger
+pierre.durand@asso.fr,Pierre,Durand,Animateur,na_jamais_forme
+sophie.bernard@asso.fr,Sophie,Bernard,Secrétaire,a_deja_forme
+luc.petit@asso.fr,Luc,Petit,Assistant Louveteaux,na_jamais_forme
+claire.robert@asso.fr,Claire,Robert,Chef de Groupe,a_deja_dirige
+thomas.richard@asso.fr,Thomas,Richard,Responsable Matériel,a_deja_forme
+emma.dubois@asso.fr,Emma,Dubois,Cheftaine Guides,peut_diriger

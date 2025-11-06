@@ -1,0 +1,166 @@
+<div class="dashboard-container">
+  <h1>Tableau de bord administrateur</h1>
+
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner></mat-spinner>
+    </div>
+  } @else if (stats()) {
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <mat-card>
+        <mat-card-content>
+          <div class="kpi">
+            <mat-icon>people</mat-icon>
+            <div class="kpi-data">
+              <span class="kpi-value">{{ stats()!.total_users }}</span>
+              <span class="kpi-label">Utilisateurs</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-content>
+          <div class="kpi">
+            <mat-icon>assignment</mat-icon>
+            <div class="kpi-data">
+              <span class="kpi-value">{{ stats()!.total_registrations }}</span>
+              <span class="kpi-label">Inscriptions</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-content>
+          <div class="kpi">
+            <mat-icon color="primary">check_circle</mat-icon>
+            <div class="kpi-data">
+              <span class="kpi-value">{{ stats()!.present }}</span>
+              <span class="kpi-label">Présents</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-content>
+          <div class="kpi">
+            <mat-icon>child_care</mat-icon>
+            <div class="kpi-data">
+              <span class="kpi-value">{{ stats()!.childcare_requests }}</span>
+              <span class="kpi-label">Demandes garderie</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Presence Details -->
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Répartition des présences</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="stats-row">
+          <mat-chip-set>
+            <mat-chip>Présents: {{ stats()!.present }}</mat-chip>
+            <mat-chip>Absents: {{ stats()!.absent }}</mat-chip>
+          </mat-chip-set>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sleeping & Diet -->
+    <div class="details-grid">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Hébergement</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stat-item">
+            <span>Tente:</span>
+            <strong>{{ stats()!.sleeping.tente }}</strong>
+          </div>
+          <div class="stat-item">
+            <span>Chambre:</span>
+            <strong>{{ stats()!.sleeping.chambre }}</strong>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Régimes spéciaux</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="stat-item">
+            <span>Végétarien:</span>
+            <strong>{{ stats()!.special_diets.vegetarien }}</strong>
+          </div>
+          <div class="stat-item">
+            <span>Vegan:</span>
+            <strong>{{ stats()!.special_diets.vegan }}</strong>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Non-imported present users -->
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Utilisateurs non-importés (Présents)</mat-card-title>
+        <mat-card-subtitle>
+          Auto-inscrits qui ont déclaré leur présence
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        @if (nonImported().length > 0) {
+          <table mat-table [dataSource]="nonImported()" class="full-width">
+            <ng-container matColumnDef="email">
+              <th mat-header-cell *matHeaderCellDef>Email</th>
+              <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="first_name">
+              <th mat-header-cell *matHeaderCellDef>Prénom</th>
+              <td mat-cell *matCellDef="let user">{{ user.first_name }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="last_name">
+              <th mat-header-cell *matHeaderCellDef>Nom</th>
+              <td mat-cell *matCellDef="let user">{{ user.last_name }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="mission">
+              <th mat-header-cell *matHeaderCellDef>Mission</th>
+              <td mat-cell *matCellDef="let user">{{ user.mission }}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        } @else {
+          <p class="no-data">Aucun utilisateur non-importé présent</p>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Quick Actions -->
+    <div class="actions-grid">
+      <button mat-raised-button color="primary" routerLink="/admin/registrations">
+        <mat-icon>list</mat-icon>
+        Voir toutes les inscriptions
+      </button>
+      <button mat-raised-button color="accent" routerLink="/admin/import">
+        <mat-icon>upload</mat-icon>
+        Importer des personnes
+      </button>
+      <button mat-raised-button routerLink="/admin/wishes">
+        <mat-icon>comment</mat-icon>
+        Voir les souhaits
+      </button>
+    </div>
+  }
+</div>

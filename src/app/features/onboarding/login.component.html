@@ -1,0 +1,60 @@
+<div class="login-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Connexion</mat-card-title>
+      <mat-card-subtitle>Week-end Réseau - 7-8 Février 2026</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (!emailSent()) {
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input
+              matInput
+              type="email"
+              formControlName="email"
+              placeholder="votre.email@asso.fr"
+              required
+            />
+            @if (loginForm.get('email')?.hasError('required')) {
+              <mat-error>L'email est requis</mat-error>
+            }
+            @if (loginForm.get('email')?.hasError('email')) {
+              <mat-error>Veuillez entrer un email valide</mat-error>
+            }
+          </mat-form-field>
+
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="loading() || loginForm.invalid"
+            class="full-width"
+          >
+            @if (loading()) {
+              <mat-spinner diameter="20"></mat-spinner>
+            } @else {
+              Envoyer le lien magique
+            }
+          </button>
+        </form>
+
+        <p class="info-text">
+          Un lien de connexion sera envoyé à votre adresse email.
+          Cliquez sur le lien pour vous connecter automatiquement.
+        </p>
+      } @else {
+        <div class="success-message">
+          <h3>Email envoyé !</h3>
+          <p>
+            Vérifiez votre boîte email et cliquez sur le lien magique pour vous connecter.
+          </p>
+          <p class="hint">
+            Si vous ne recevez pas l'email dans quelques minutes, vérifiez vos spams.
+          </p>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
